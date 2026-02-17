@@ -1,0 +1,43 @@
+{
+  "auth": {
+    "manager_login": "Connexion Manager",
+    "employee_login": "Connexion Employé",
+    "manager_auth": "Authentification Manager",
+    "employee_auth": "Authentification Employé",
+    "analytics_dashboard": "Tableau de Bord Analytics",
+    "my_summaries": "Mes Résumés & Paie",
+    "jwt_token": "Jeton JWT",
+    "jwt_placeholder": "Collez votre jeton JWT ici...",
+    "authenticate": "S'authentifier",
+    "login_guide": "Guide d'authentification",
+    "token_hint": "Utilisez un jeton JWT contenant un rôle {role}.",
+    "employee_token_hint": "Les jetons se trouvent dans le système de gestion d'identité.",
+    "security_notice": "Votre jeton est stocké localement pour la persistance de session.",
+    "token_required": "Le jeton est requis",
+    "token_short": "Le jeton est trop court",
+    "success": "Authentifié",
+    "manager_welcome": "Bienvenue sur le tableau de bord Analytics",
+    "employee_welcome": "Bienvenue dans vos résumés",
+    "error": "Erreur d'authentification",
+    "invalid_role": "Rôle invalide pour cette vue",
+    "logged_out": "Déconnecté",
+    "logged_out_desc": "Vous avez été déconnecté avec succès."
+  },
+  "manager": {
+    "analytics_title": "Tableau de Bord Analytics",
+    "analytics_desc": "Surveillez les performances, les dérives et les mesures de paie.",
+    "nav": {
+      "dashboard": "Analyse Quotidienne",
+      "drift": "Dérive & Heures Sup",
+      "payroll": "Paie",
+      "config": "Paramètres"
+    }
+  },
+  "employee": {
+    "my_summaries": "Mes Résumés"
+  },
+  "role": {
+    "manager": "Gestionnaire de Bord",
+    "employee": "Membre du Personnel"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "auth": {
+    "manager_login": "Login as Manager",
+    "employee_login": "Login as Employee",
+    "manager_auth": "Manager Authentication",
+    "employee_auth": "Employee Authentication",
+    "analytics_dashboard": "Workforce Analytics Dashboard",
+    "my_summaries": "My Summaries & Payroll",
+    "jwt_token": "JWT Token",
+    "jwt_placeholder": "Paste your JWT token here...",
+    "authenticate": "Authenticate",
+    "login_guide": "Authentication Guide",
+    "token_hint": "Use a JWT token containing a {role} role.",
+    "employee_token_hint": "Tokens can be found in the identity management system.",
+    "security_notice": "Your token is stored locally for session persistence.",
+    "token_required": "Token is required",
+    "token_short": "Token is too short",
+    "success": "Authenticated",
+    "manager_welcome": "Welcome to the Analytics Dashboard",
+    "employee_welcome": "Welcome to your Summaries",
+    "error": "Auth Error",
+    "invalid_role": "Invalid role for this view",
+    "logged_out": "Logged Out",
+    "logged_out_desc": "You have been successfully signed out."
+  },
+  "manager": {
+    "analytics_title": "Analytics Dashboard",
+    "analytics_desc": "Monitor workforce performance, drift, and payroll metrics.",
+    "nav": {
+      "dashboard": "Daily Analysis",
+      "drift": "Drift & Overtime",
+      "payroll": "Payroll",
+      "config": "Settings"
+    }
+  },
+  "employee": {
+    "my_summaries": "My Summaries"
+  },
+  "role": {
+    "manager": "Dashboard Manager",
+    "employee": "Staff Member"
+  }
+}

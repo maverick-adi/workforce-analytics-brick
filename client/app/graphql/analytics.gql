@@ -1,0 +1,49 @@
+query GetDailySummaries($date: String!) {
+  dailySummaries(date: $date) {
+    id
+    date
+    plannedHours
+    actualHours
+    drift
+    overtimeHours
+    employee {
+      id
+      firstName
+      lastName
+    }
+  }
+}
+
+query GetMonthlySummaries($year: Int!, $month: Int!) {
+  monthlySummaries(year: $year, month: $month) {
+    id
+    year
+    month
+    totalPlannedHours
+    totalActualHours
+    totalDrift
+    totalOvertimeHours
+    workingDays
+    daysWorked
+    daysAbsent
+    isLocked
+    employee {
+      id
+      firstName
+      lastName
+    }
+    payrollEntry {
+      id
+      grossSalary
+      netSalary
+    }
+  }
+}
+
+mutation RecomputeDailySummaries($date: String!) {
+  recomputeDailySummaries(date: $date)
+}
+
+mutation RecomputeMonthlySummaries($year: Int!, $month: Int!) {
+  recomputeMonthlySummaries(year: $year, month: $month)
+}

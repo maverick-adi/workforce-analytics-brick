@@ -1,0 +1,166 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreatePayrollInput {
+  employeeId: ID!
+  grossSalary: Float!
+  hourlyRate: Float!
+  mode: PayrollMode!
+  month: Int!
+  netSalary: Float
+  notes: String
+  verifiedHours: Float!
+  year: Int!
+}
+
+"""Date custom scalar type (YYYY-MM-DD)"""
+scalar CustomDate
+
+"""DateTime custom scalar type"""
+scalar CustomDateTime
+
+type DailySummary {
+  actualHours: Float!
+  computedAt: DateTime!
+  date: String!
+  drift: Float!
+  employee: Employee!
+  employeeId: ID!
+  hasPlannedShift: Boolean!
+  hasTimeEntry: Boolean!
+  id: ID!
+  overtimeHours: Float!
+  plannedHours: Float!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type DriftReport {
+  averageDailyDrift: Float!
+  driftTrend: String!
+  employee: Employee!
+  period: String!
+  totalDrift: Float!
+}
+
+type Employee {
+  createdAt: DateTime!
+  dailySummaries: [DailySummary]!
+  defaultDailyCapacityHours: Float!
+  firstName: String!
+  id: ID!
+  isActive: Boolean!
+  lastName: String!
+  monthlySummaries: [MonthlySummary]!
+  role: String!
+}
+
+type MonthlySummary {
+  computedAt: DateTime!
+  daysAbsent: Int!
+  daysWorked: Int!
+  employee: Employee!
+  employeeId: ID!
+  id: ID!
+  isLocked: Boolean!
+  month: Int!
+  payrollEntry: PayrollEntry
+  totalActualHours: Float!
+  totalDrift: Float!
+  totalOvertimeHours: Float!
+  totalPlannedHours: Float!
+  workingDays: Int!
+  year: Int!
+}
+
+type Mutation {
+  createPayrollEntry(data: CreatePayrollInput!): PayrollEntry!
+  deletePayrollEntry(id: ID!): Boolean!
+  lockPeriod(month: Int!, reason: String, year: Int!): PeriodLock!
+  recomputeDailySummaries(date: String!): Int!
+  recomputeMonthlySummaries(month: Int!, year: Int!): Int!
+  unlockPeriod(month: Int!, year: Int!): Boolean!
+  updateOvertimeConfig(dailyThreshold: Float, monthlyThreshold: Float, weeklyThreshold: Float!): OvertimeConfig!
+  updatePayrollEntry(grossSalary: Float, hourlyRate: Float, id: ID!, netSalary: Float, notes: String, verifiedHours: Float): PayrollEntry!
+  updateURSSAFConfig(employeeChargeRate: Float!, employerChargeRate: Float!): URSSAFConfig!
+}
+
+type OvertimeConfig {
+  dailyThreshold: Float
+  id: ID!
+  monthlyThreshold: Float
+  updatedAt: DateTime!
+  weeklyThreshold: Float!
+}
+
+type OvertimeReport {
+  employee: Employee!
+  period: String!
+  totalOvertime: Float!
+  weeksWithOvertime: Int!
+}
+
+type PayrollEntry {
+  createdAt: DateTime!
+  employee: Employee!
+  employeeCharges: Float
+  employeeId: ID!
+  employerCharges: Float
+  grossSalary: Float!
+  hourlyRate: Float!
+  id: ID!
+  mode: PayrollMode!
+  month: Int!
+  monthlySummary: MonthlySummary!
+  monthlySummaryId: ID!
+  netSalary: Float
+  notes: String
+  updatedAt: DateTime!
+  verifiedHours: Float!
+  year: Int!
+}
+
+enum PayrollMode {
+  MODE_A
+  MODE_B
+}
+
+type PeriodLock {
+  id: ID!
+  isLocked: Boolean!
+  lockedAt: DateTime!
+  lockedBy: ID!
+  locker: Employee!
+  month: Int!
+  reason: String
+  year: Int!
+}
+
+type Query {
+  dailySummaries(date: String!): [DailySummary!]!
+  driftReport(endDate: String!, startDate: String!): [DriftReport!]!
+  employee(id: ID!): Employee
+  employeeDailySummary(date: String!, employeeId: ID!): DailySummary
+  employeeMonthlySummary(employeeId: ID!, month: Int!, year: Int!): MonthlySummary
+  employees(activeOnly: Boolean): [Employee!]!
+  isMonthLocked(month: Int!, year: Int!): Boolean!
+  monthlySummaries(month: Int!, year: Int!): [MonthlySummary!]!
+  overtimeConfig: OvertimeConfig!
+  overtimeReport(month: Int!, year: Int!): [OvertimeReport!]!
+  payrollEntries(month: Int!, year: Int!): [PayrollEntry!]!
+  payrollEntry(id: ID!): PayrollEntry
+  periodLock(month: Int!, year: Int!): PeriodLock
+  urssafConfig: URSSAFConfig!
+  weeklySummaries(weekStart: String!): [MonthlySummary!]!
+}
+
+type URSSAFConfig {
+  employeeChargeRate: Float!
+  employerChargeRate: Float!
+  id: ID!
+  updatedAt: DateTime!
+}

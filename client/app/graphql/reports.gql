@@ -1,0 +1,58 @@
+query GetDriftReport($startDate: String!, $endDate: String!) {
+  driftReport(startDate: $startDate, endDate: $endDate) {
+    employee {
+      id
+      firstName
+      lastName
+    }
+    period
+    totalDrift
+    averageDailyDrift
+    driftTrend
+  }
+}
+
+query GetOvertimeReport($year: Int!, $month: Int!) {
+  overtimeReport(year: $year, month: $month) {
+    employee {
+      id
+      firstName
+      lastName
+    }
+    period
+    totalOvertime
+    weeksWithOvertime
+  }
+}
+
+query GetPayrollEntries($year: Int!, $month: Int!) {
+  payrollEntries(year: $year, month: $month) {
+    id
+    employeeId
+    employee {
+      firstName
+      lastName
+    }
+    verifiedHours
+    grossSalary
+    netSalary
+    employerCharges
+    employeeCharges
+    mode
+  }
+}
+
+mutation CreatePayrollEntry($input: CreatePayrollInput!) {
+  createPayrollEntry(data: $input) {
+    id
+    grossSalary
+    netSalary
+  }
+}
+
+mutation LockPeriod($year: Int!, $month: Int!, $reason: String) {
+  lockPeriod(year: $year, month: $month, reason: $reason) {
+    id
+    isLocked
+  }
+}
